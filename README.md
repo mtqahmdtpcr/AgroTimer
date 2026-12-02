@@ -5,8 +5,6 @@ temperature, waters the plant on its own when the soil is dry, and lets
 you change the settings from a keypad and LCD. A separate emergency
 switch stops the pump at once.
 
-Mini Project — Vector India. Project 41040 on the Vector portal.
-
 ## What it does
 
 - Reads soil moisture (analog sensor) and temperature (LM35) through
