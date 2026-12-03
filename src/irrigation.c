@@ -115,6 +115,7 @@ void man_sw(void)
 
 void update_pump_state(void)
 {
+	u32 run_s = 0;
 	if(stopwatch(STOPWATCH_CHECK,0)) // has the max run time passed?
 	{
 		pump_sw(OFF); // stop the pump
@@ -123,14 +124,16 @@ void update_pump_state(void)
 	}
 	else if(mode_auto&&(get_moisture()>=targ_soil_level)) // AUTO only: soil is wet enough now
 	{
-		pump_sw(OFF); // stop the pump
-		UART0printf("%s TARGET REACHED | PUMP=OFF | %ds\n",RTCfetchtime(),(T0TC-sw_start)/1000000); // log how long the pump ran
+		run_s=(T0TC-sw_start)/1000000;// elapsed time till pump on
+		pump_sw(OFF);
+		UART0printf("%s TARGET REACHED | PUMP=OFF | %ds\n",RTCfetchtime(),run_s);// log how long the pump ran
 		refresh();
 	}
 }
 
 void checkalarm(void)
 {
+
 	if((!schd1_cmpltd)&&((CTIME0&0x001f3f00)==schd1)) // morning time not done yet, and the clock shows that time
 	{
 		if(get_moisture()<dry_soil_level) // soil is dry, so watering is needed
