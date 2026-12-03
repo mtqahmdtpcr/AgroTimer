@@ -35,7 +35,9 @@ config/emergency switches, 32.768 kHz RTC crystal, UART0 to a PC
 terminal. The pump needs its own supply and flyback protection — never
 drive the pump directly from a GPIO pin.
 
-Full pin list: see [CIRCUIT.md](CIRCUIT.md).
+Full pin list: see [CIRCUIT.md](CIRCUIT.md). Circuit diagram:
+[docs/circuit-diagram.jpg](docs/circuit-diagram.jpg) (Proteus
+simulation schematic).
 
 ## Demo settings
 
@@ -48,8 +50,7 @@ Full pin list: see [CIRCUIT.md](CIRCUIT.md).
 | Sampling / LCD refresh | every 5 seconds |
 | UART0 | 9600 baud, 8N1 |
 
-Soil calibration for this sensor and soil: 35% = ADC 705,
-60% = ADC 530. Moisture is clamped to 10–100%.
+Soil calibration for this sensor and soil: dry 3.18 V = 10%, wet 1.00 V = 100%; 35% = ADC 798 (≈2.57 V), 60% = ADC 610 (≈1.97 V). Moisture is clamped to 0–100%.
 
 ## How to build
 
@@ -96,15 +97,12 @@ files, and there is one pump-pin name, `PUMP_PIN`, everywhere.
 code flows — startup, main loop, sensors, pump control, emergency
 path, settings menu and schedules.
 
+`docs/DEMO.md` is the hardware demo from 03 Dec 2026 — a photo of
+every LCD screen, and the hardware.
+
 ## Keypad
 
 0–9: numbers. 1: RTC, 2: moisture limits, 3: schedule, 4: max run
 time. `#`: confirm. `*`: clear/cancel. `D`: exit menu, and with `#`
 it acknowledges an emergency stop.
 
-## Still to add before submission
-
-- Photos of the hardware setup and the LCD
-- A short video of the demo (manual + automatic + emergency stop)
-- A UART log capture from a real run
-- A circuit diagram image (the pin table in CIRCUIT.md is the source)

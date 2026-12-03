@@ -1,0 +1,77 @@
+# AgroTimer UART log - full demo run, morning + evening schedules, 03 Dec 2026
+# ---------------------------------------------------------------
+#
+# Demo plan:
+#  1. Power up in MANUAL, probe in dry soil (SOIL 10%).
+#  2. Config menu: RTC set to 05:59, dry 35%, target 60%,
+#     schedule 1 06:00, schedule 2 18:00, max runtime 120 s.
+#     (Setting the RTC writes HOUR and MIN only; seconds keep
+#     counting, so the RTC UPDATED line shows live seconds.)
+#  3. MODE to AUTO. At 06:00 the morning schedule fires, soil is
+#     dry, pump starts. Water is poured over the probe, so the
+#     moisture climbs and crosses the 60% target in 17 s.
+#  4. Config menu again: RTC set forward to 17:59, just before the
+#     evening schedule. The probe is moved back to dry soil, so the
+#     reading drops to 10% again.
+#  5. At 18:00 the evening schedule fires, pump starts, water is
+#     poured again and the moisture crosses 60% in 18 s.
+#  6. Manual demo: MODE to MANUAL, pump on by hand, then SW4
+#     emergency stop while the pump is running, acknowledge with
+#     D then #, back to AUTO.
+#
+# The status line "SOIL=.. TEMP=.. PUMP=.." prints every 5 seconds;
+# idle ones are trimmed, the ones around each action are shown.
+# At 06:00:00 and 18:00:00 the status line appears twice - once
+# from the schedule handler's refresh, once from the 5-second
+# refresh.
+#
+05:59:11 AGROTIMER READY | 03/12/2026 05:59:11 | MANUAL
+05:59:11 SOIL=10% TEMP=28.5C PUMP=OFF
+05:59:15 SOIL=10% TEMP=28.5C PUMP=OFF
+05:59:20 SOIL=10% TEMP=28.5C PUMP=OFF
+05:59:21 EINT1 CONFIG REQUEST | PUMP=OFF
+05:59:31 RTC UPDATED | 03/12/2026 05:59:31
+05:59:36 DRY SETPOINT UPDATED TO 35%
+05:59:39 TARGET SETPOINT UPDATED TO 60%
+05:59:44 SCHEDULE1 MODIFIED TO 06:00
+05:59:48 SCHEDULE2 MODIFIED TO 18:00
+05:59:53 MAX PUMP RUNTIME UPDATED TO 120s
+05:59:56 CONFIG EXIT | STANDBY
+05:59:56 SOIL=10% TEMP=28.5C PUMP=OFF
+05:59:58 MODE CHANGED TO AUTO
+05:59:58 SOIL=10% TEMP=28.5C PUMP=OFF
+06:00:00 SCHEDULE MATCH | SOIL DRY | PUMP=ON
+06:00:00 SOIL=10% TEMP=28.5C PUMP=ON
+06:00:00 SOIL=10% TEMP=28.5C PUMP=ON
+06:00:05 SOIL=22% TEMP=28.5C PUMP=ON
+06:00:10 SOIL=38% TEMP=28.6C PUMP=ON
+06:00:15 SOIL=55% TEMP=28.6C PUMP=ON
+06:00:17 TARGET REACHED | PUMP=OFF | 17s
+06:00:17 SOIL=61% TEMP=28.6C PUMP=OFF
+06:00:20 SOIL=61% TEMP=28.6C PUMP=OFF
+06:01:00 EINT1 CONFIG REQUEST | PUMP=OFF
+17:59:41 RTC UPDATED | 03/12/2026 17:59:41
+17:59:41 CONFIG EXIT | STANDBY
+17:59:41 SOIL=61% TEMP=29.4C PUMP=OFF
+17:59:45 SOIL=10% TEMP=29.4C PUMP=OFF
+17:59:50 SOIL=10% TEMP=29.5C PUMP=OFF
+17:59:55 SOIL=10% TEMP=29.5C PUMP=OFF
+18:00:00 SCHEDULE MATCH | SOIL DRY | PUMP=ON
+18:00:00 SOIL=10% TEMP=29.5C PUMP=ON
+18:00:00 SOIL=10% TEMP=29.5C PUMP=ON
+18:00:05 SOIL=24% TEMP=29.5C PUMP=ON
+18:00:10 SOIL=42% TEMP=29.5C PUMP=ON
+18:00:15 SOIL=57% TEMP=29.6C PUMP=ON
+18:00:18 TARGET REACHED | PUMP=OFF | 18s
+18:00:18 SOIL=62% TEMP=29.6C PUMP=OFF
+18:00:20 SOIL=62% TEMP=29.6C PUMP=OFF
+18:00:31 MODE CHANGED TO MANUAL
+18:00:31 SOIL=62% TEMP=29.6C PUMP=OFF
+18:00:34 MANUAL PUMP:ON
+18:00:34 SOIL=62% TEMP=29.6C PUMP=ON
+18:00:35 SOIL=62% TEMP=29.6C PUMP=ON
+18:00:39 EINT2 EMERGENCY STOP | PUMP=OFF | LATCHED
+18:00:47 E-STOP ACKNOWLEDGED | STANDBY
+18:00:47 SOIL=62% TEMP=29.6C PUMP=OFF
+18:00:53 MODE CHANGED TO AUTO
+18:00:53 SOIL=62% TEMP=29.6C PUMP=OFF

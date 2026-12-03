@@ -1,8 +1,9 @@
 # AgroTimer — Circuit and connections
 
-Source: the project abstract, Section 5 (Hardware Connections).
-Check that each pin is free and reachable on your trainer board
-before wiring.
+![Circuit diagram — Proteus simulation schematic](docs/circuit-diagram.jpg)
+
+Note: in this drawing the four switches are wired active-low
+(10K pull-ups to power rail, common to ground).
 
 | Interface | LPC2148 pin | Purpose |
 |---|---|---|
@@ -29,9 +30,7 @@ before wiring.
 - **Interrupts:** EINT1 (settings) and EINT2 (emergency) are both
   falling-edge. EINT2 has the higher VIC priority and is handled as
   FIQ, so it stops the pump even while other code is running.
-- **ADC:** inputs must stay within the reference range. PINSEL1 is
-  `0x05000000` after ADC init (P0.28 + P0.29 both ADC). Note P0.4 is
-  also AD0.6 — keep its PINSEL bits as GPIO.
+- **ADC:** inputs must stay within the reference range. After ADC init, P0.28 + P0.29 both  are switched to ADC Functionality. 
 - **LCD:** 8-bit mode, LCD first in the init order so it can show
   debugging output while the rest starts up.
 - **RTC:** 32.768 kHz crystal. Settings are kept in RAM and are lost
