@@ -170,12 +170,10 @@ f32 get_temp(void)
 
 u8 get_moisture(void)
 {
-	f32 temp;
-	u8 percent;
-	temp=ADCip(1); // read soil sensor volts
-	temp=(temp>2.83870f)?2.83870f:temp; // driest soil is 2.84 V, never go above it
-	temp=(temp<0.80645f)?0.80645f:temp; // wettest soil is 0.81 V, never go below it
-	percent=10+(((2.83870f-temp)*90)/2.03225f); // change volts into percent, 10% to 100%
+	f32 percent;
+	percent=10.0f+(((3.18f-ADCip(1))*90.0f)/2.18f); // change volts into percent,
 	//percent = 10 + ((ADC_at_10 - ADC_now) * (100 - 10)) / (ADC_at_10 - ADC_at_100);
-	return percent;
+	percent=(percent<0)?0:percent;
+	percent=(percent>100)?100:percent;
+	return (u8)percent;
 }
